@@ -305,7 +305,33 @@
           label: "HỆ SINH THÁI MOVAN",
           items: [
             { icon: "🌐", title: "Thông tin trang web", sub: "Portfolio, Movan Jobs, Movan Page", view: "websites" },
-            { icon: "📊", title: "Thông tin máy chủ", sub: "Beszel, Admin, Google Sheet, Apps Script", view: "servers" }
+            { icon: "📊", title: "Thông tin máy chủ", sub: "Beszel, Admin, Google Sheet, Apps Script", view: "servers" },
+            { icon: "⚙️", title: "Backend", sub: "Admin.movan.online, db.movan.online", view: "backend" },
+            { icon: "🤖", title: "Bot Discord", sub: "Quản lý Bot Discord", view: "discord" },
+            { icon: "✈️", title: "Bot Tele", sub: "Quản lý Bot Telegram", view: "telegram" }
+          ]
+        },
+        backend: {
+          label: "BACKEND",
+          items: [
+            { icon: "←", title: "Quay lại", sub: "Về trang chính", view: "home" },
+            { icon: "🖥️", title: "Admin", sub: "admin.movan.online", href: "https://admin.movan.online" },
+            { icon: "🗄️", title: "DB (NocoDB)", sub: "db.movan.online", href: "https://db.movan.online" }
+          ]
+        },
+        discord: {
+          label: "BOT DISCORD",
+          items: [
+            { icon: "←", title: "Quay lại", sub: "Về trang chính", view: "home" },
+            { icon: "🤖", title: "Discord Job Bot", sub: "Đang chạy PM2 trên Oracle 2 (100.76.163.71)", href: "https://discord.com/developers/applications" }
+          ]
+        },
+        telegram: {
+          label: "BOT TELEGRAM",
+          items: [
+            { icon: "←", title: "Quay lại", sub: "Về trang chính", view: "home" },
+            { icon: "✈️", title: "Telegram Sheet Bot", sub: "Đang chạy PM2 trên Oracle 2 (100.76.163.71)", href: "https://t.me" },
+            { icon: "🎬", title: "Tele Media Bot", sub: "Cron trên Movan01 (100.106.187.32)", href: "https://t.me" }
           ]
         },
         websites: {
