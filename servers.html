@@ -17,7 +17,13 @@
       padding: 36px 16px;
     }
     .container { width: 100%; max-width: 780px; }
-    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .brand { text-align: center; margin-bottom: 22px; }
+    .brand h2 { font-size: 20px; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .badge { width: 16px; height: 16px; border-radius: 50%; background: #38bdf8; color: #070b14; font-size: 10px; display: inline-grid; place-items: center; font-weight: 700; }
+    .quick { display: flex; justify-content: center; gap: 10px; }
+    .qbtn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); text-decoration: none; display: grid; place-items: center; font-size: 13px; }
+    .qbtn:hover { border-color: var(--accent); }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .back { color: var(--muted); text-decoration: none; font-size: 14px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; }
     .back:hover { color: var(--text); border-color: var(--accent); }
     h1 { font-size: 20px; }
@@ -36,6 +42,15 @@
 </head>
 <body>
   <main class="container">
+    <div class="brand">
+      <h2>Movan <span class="badge">✓</span></h2>
+      <div class="quick">
+        <a class="qbtn" href="https://facebook.com" target="_blank" title="Facebook">f</a>
+        <a class="qbtn" href="https://zalo.me" target="_blank" title="Zalo">Zalo</a>
+        <a class="qbtn" href="tel:0000000000" title="Gọi">📞</a>
+        <a class="qbtn" href="mailto:nguyentatluong2910@gmail.com" title="Email">✉️</a>
+      </div>
+    </div>
     <div class="top">
       <h1>📊 Thông tin máy chủ</h1>
       <a class="back" href="/">← Quay lại</a>
