@@ -297,25 +297,53 @@
     </div>
 
     <div class="sec-label">Hệ sinh thái Movan</div>
-    <div class="links">
-      <a class="link-card" href="/websites.html">
-        <div class="link-icon">🌐</div>
-        <div class="link-body">
-          <div class="link-title">Thông tin trang web</div>
-          <div class="link-sub">Portfolio, Movan Jobs, Movan Page</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
+    <div class="links" id="links-container"></div>
 
-      <a class="link-card" href="/servers.html">
-        <div class="link-icon">📊</div>
-        <div class="link-body">
-          <div class="link-title">Thông tin máy chủ</div>
-          <div class="link-sub">Theo dõi thông số máy chủ (Tailscale)</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
-    </div>
+    <script>
+      const VIEWS = {
+        home: {
+          label: "HỆ SINH THÁI MOVAN",
+          items: [
+            { icon: "🌐", title: "Thông tin trang web", sub: "Portfolio, Movan Jobs, Movan Page", view: "websites" },
+            { icon: "📊", title: "Thông tin máy chủ", sub: "Beszel, Admin, Google Sheet, Apps Script", view: "servers" }
+          ]
+        },
+        websites: {
+          label: "THÔNG TIN TRANG WEB",
+          items: [
+            { icon: "←", title: "Quay lại", sub: "Về trang chính", view: "home" },
+            { icon: "✨", title: "Portfolio", sub: "Hồ sơ năng lực & dự án đã thực hiện", href: "https://portfolio.movan.id.vn" },
+            { icon: "💼", title: "Movan Jobs", sub: "Việc làm Full-time & Freelancer • 13 ngành nghề", href: "https://jobs.movan.id.vn", cls: "emerald" },
+            { icon: "🌐", title: "Movan Page", sub: "Trang chính thức của hệ sinh thái Movan", href: "https://movan.id.vn" }
+          ]
+        },
+        servers: {
+          label: "THÔNG TIN MÁY CHỦ",
+          items: [
+            { icon: "←", title: "Quay lại", sub: "Về trang chính", view: "home" },
+            { icon: "🏠", title: "Trang chủ Beszel", sub: "100.106.187.32:8090", href: "http://100.106.187.32:8090/" },
+            { icon: "🛡️", title: "Admin (PocketBase)", sub: "Quản lý tài khoản & hệ thống", href: "http://100.106.187.32:8090/_/#/collections?collection=users" },
+            { icon: "📑", title: "Google Sheet", sub: "Bảng tổng hợp dữ liệu máy chủ", href: "https://docs.google.com/spreadsheets/d/1oV5syhXTYGEObJPPPbHeR6GwsPdupx6NRrCQH2JV2NE/edit?gid=0#gid=0" },
+            { icon: "⚙️", title: "Apps Script", sub: "Script đồng bộ tự động", href: "https://script.google.com/u/0/home/projects/1VDh_h-1pg0esj21XNki1HRYJNN-V_EMYSqXd3cY5pMkG6O_nCbfoGSbt/edit" }
+          ]
+        }
+      };
+
+      function showView(name) {
+        const v = VIEWS[name] || VIEWS.home;
+        const sec = document.querySelector(".sec-label");
+        if (sec) sec.textContent = v.label;
+        const box = document.getElementById("links-container");
+        box.innerHTML = v.items.map(it => {
+          const cls = "link-card" + (it.cls ? " " + it.cls : "");
+          if (it.view) {
+            return `<a class="${cls}" href="#${it.view}" onclick="event.preventDefault();showView('${it.view}')"><div class="link-icon">${it.icon}</div><div class="link-body"><div class="link-title">${it.title}</div><div class="link-sub">${it.sub}</div></div><span class="link-arrow">→</span></a>`;
+          }
+          return `<a class="${cls}" href="${it.href}" target="_blank" rel="noopener noreferrer"><div class="link-icon">${it.icon}</div><div class="link-body"><div class="link-title">${it.title}</div><div class="link-sub">${it.sub}</div></div><span class="link-arrow">→</span></a>`;
+        }).join("");
+      }
+      showView("home");
+    </script>
 
     <footer>© 2026 Movan • bio.movan.id.vn</footer>
   </main>
