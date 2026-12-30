@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thông tin máy chủ — Movan</title>
+  <style>
+    :root { --bg: #070b14; --card: rgba(255,255,255,.04); --border: rgba(255,255,255,.1); --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #0f172a, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 36px 16px;
+    }
+    .container { width: 100%; max-width: 780px; }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; }
+    .back:hover { color: var(--text); border-color: var(--accent); }
+    h1 { font-size: 20px; }
+    .links { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) { .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+    .card {
+      display: flex; align-items: center; gap: 14px; padding: 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      text-decoration: none; color: inherit; transition: .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .icon { font-size: 22px; width: 42px; height: 42px; display: grid; place-items: center; background: rgba(255,255,255,.06); border-radius: 10px; flex-shrink: 0; }
+    .title { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+    .sub { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top">
+      <h1>📊 Thông tin máy chủ</h1>
+      <a class="back" href="/">← Quay lại</a>
+    </div>
+    <div class="links">
+      <a class="card" href="http://100.106.187.32:8090/" target="_blank" rel="noopener noreferrer">
+        <div class="icon">🏠</div>
+        <div><div class="title">Trang chủ Beszel</div><div class="sub">100.106.187.32:8090</div></div>
+      </a>
+      <a class="card" href="http://100.106.187.32:8090/_/#/collections?collection=users" target="_blank" rel="noopener noreferrer">
+        <div class="icon">🛡️</div>
+        <div><div class="title">Admin (PocketBase)</div><div class="sub">Quản lý tài khoản & hệ thống</div></div>
+      </a>
+      <a class="card" href="https://docs.google.com/spreadsheets/d/1oV5syhXTYGEObJPPPbHeR6GwsPdupx6NRrCQH2JV2NE/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">
+        <div class="icon">📑</div>
+        <div><div class="title">Google Sheet</div><div class="sub">Bảng tổng hợp dữ liệu máy chủ</div></div>
+      </a>
+      <a class="card" href="https://script.google.com/u/0/home/projects/1VDh_h-1pg0esj21XNki1HRYJNN-V_EMYSqXd3cY5pMkG6O_nCbfoGSbt/edit" target="_blank" rel="noopener noreferrer">
+        <div class="icon">⚙️</div>
+        <div><div class="title">Apps Script</div><div class="sub">Script đồng bộ tự động</div></div>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
