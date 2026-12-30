@@ -166,10 +166,17 @@
       }
     }
     @media (min-width: 1024px) {
-      .container { max-width: 980px; }
+      .container { max-width: 820px; }
       .links {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
+        gap: 18px;
+      }
+      .link-card {
+        aspect-ratio: 1 / 1;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
       }
     }
     .link-card {
