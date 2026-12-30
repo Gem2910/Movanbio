@@ -16,7 +16,9 @@
       justify-content: center;
       padding: 36px 16px;
     }
-    .container { width: 100%; max-width: 780px; }
+    .container { width: 100%; max-width: 780px; position: relative; }
+    .share-btn { position: fixed; top: 18px; right: 20px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; cursor: pointer; }
+    .share-btn:hover { border-color: var(--accent); }
     .brand { text-align: center; margin-bottom: 22px; }
     .brand h2 { font-size: 20px; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; }
     .badge { width: 16px; height: 16px; border-radius: 50%; background: #38bdf8; color: #070b14; font-size: 10px; display: inline-grid; place-items: center; font-weight: 700; }
@@ -41,6 +43,7 @@
   </style>
 </head>
 <body>
+  <button class="share-btn" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href)">🔗 Chia sẻ</button>
   <main class="container">
     <div class="brand">
       <h2>Movan <span class="badge">✓</span></h2>
